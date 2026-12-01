@@ -168,10 +168,13 @@ See:
 
 ### Generated source policy during standalone bootstrap
 
-The transitional bootstrap applies the same technology-generated source
-policy as `pub.lib.Security`, using the identical
-`devops/bootstrap/generated_source_policy.py` helper. This repository has
-no configured Defs/SDO generators and currently owns no `.gen` roots;
-bootstrap therefore fails if any `src/<branch>/java.gen` or
-`src/<branch>/python.gen` directory appears without registering a generator.
-Handwritten sources and `config.gen` are unaffected.
+The native bootstrap uses the same generated-source and technology-scoped
+configuration policy as `pub.lib.Security` and General. Only the descriptor-
+selected artifacts are built; generated sources, when applicable, are prepared
+by the shared Defs/SDO pipeline. The `*.gen` folders are generated output,
+never handwritten source, and `--cleanup-output-folder-before-generation=true`
+regenerates selected output trees. Handwritten sources and `config` /
+`config.java` / `config.python` resources are unaffected. This repository
+currently has no JSONDEFS or YAMLDEFS schema inputs and consequently requires
+no local schema-dialect migration. For the effective resource layout and
+bootstrap options, see [the common bootstrap reference](devops/bootstrap/README.md).
