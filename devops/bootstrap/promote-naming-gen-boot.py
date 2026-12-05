@@ -110,11 +110,11 @@ def check() -> None:
     """
     counts = {}
     for language, suffix in SUFFIXES.items():
-        actual = snapshot(PRODUCT / (language + '.extgen'), suffix)
+        actual = snapshot(PRODUCT / (language + '.gen.boot'), suffix)
         counts[language] = roles(actual, language)
         required_naming_sdo(actual, language)
         reject_format_projections(actual, language)
-    print(f'Naming extgen source snapshots validated (Java/Python): {counts}')
+    print(f'Naming gen.boot source snapshots validated (Java/Python): {counts}')
 
 
 def refresh() -> None:
@@ -139,7 +139,7 @@ def refresh() -> None:
     succeeded = False
     try:
         for language in SUFFIXES:
-            destination = PRODUCT / (language + '.extgen')
+            destination = PRODUCT / (language + '.gen.boot')
             if destination.is_symlink():
                 raise ValueError(f'Symlinked seed destination: {destination}')
             stage = destination.with_name(destination.name + '.stage-' + token)
@@ -175,7 +175,7 @@ def refresh() -> None:
                 shutil.rmtree(stage)
             if succeeded and backup.exists():
                 shutil.rmtree(backup)
-    print(f'Refreshed naming extgen: {counts}')
+    print(f'Refreshed naming gen.boot: {counts}')
 
 
 def main() -> None:
@@ -194,4 +194,4 @@ if __name__ == '__main__':
     try:
         main()
     except (OSError, ValueError, KeyError) as exc:
-        sys.exit(f'Naming extgen: {exc}')
+        sys.exit(f'Naming gen.boot: {exc}')
