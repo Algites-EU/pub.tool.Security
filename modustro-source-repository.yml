@@ -12,4 +12,4 @@ GroupId: eu.algites.tool.security
 Version:
   ReleaseLineVersion: "1"
   Revision: 1
-  QualifierKind: snapshot
+  QualifierKind: release
