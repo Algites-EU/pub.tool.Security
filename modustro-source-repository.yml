@@ -10,6 +10,6 @@ SourceRepository:
 GroupId: eu.algites.tool.security
 
 Version:
-  ReleaseLineVersion: "1"
+  ReleaseLineVersion: "1.2"
   Revision: 1
-  QualifierKind: release
+  QualifierKind: snapshot
